@@ -37,12 +37,13 @@ Copilot's action is limited to the approved implementation/documentation scope. 
 ## Project and implementation rules
 
 - Keep development zero-budget. Do not introduce paid APIs, subscriptions, hosting, or other paid services without explicit owner approval.
-- Follow the existing React + TypeScript + Vite stack and architecture. Prefer focused, typed, maintainable changes; avoid unnecessary dependencies, backends, rewrites, unrelated edits, or scope expansion.
+- Follow the existing React + TypeScript + Vite stack and architecture. Use strict TypeScript; avoid `any` and unsafe casts. Prefer focused, typed, maintainable changes; avoid unnecessary dependencies, rewrites, unrelated edits, or scope expansion.
 - `chess.js` is the authority for chess rules and legal moves; never implement conflicting chess rules by hand.
 - Stockfish is the authority for chess engine analysis. Never fabricate evaluations, best moves, principal variations, accuracy, or classifications. Represent missing, pending, failed, or unavailable engine data honestly. Do not claim proprietary classification equivalence.
-- Preserve working functionality, accessibility, and responsive behavior. Keep Stockfish computation in a Web Worker when implementing engine integration; do not fetch executable engine code from unreviewed remote URLs.
-- Do not commit credentials, secrets, private data, or `.env` files. Avoid unnecessary network requests and data collection; flag material privacy changes for owner approval.
-- Ask for explicit approval before major architecture, cost, licensing, privacy, or scope changes. If approval is absent or ambiguous, do not proceed with the change.
+- Preserve working functionality, accessibility, and responsive behavior. Keep Stockfish computation in a Web Worker. Handle worker lifecycle, readiness, cancellation, errors, and stale responses so obsolete results cannot overwrite current analysis. Do not fetch executable engine code from unreviewed remote URLs.
+- Do not introduce databases, backend infrastructure, analytics, telemetry, user accounts, or cloud sync without explicit Human Project Owner approval. Avoid unnecessary network requests and data collection; flag material privacy changes for approval.
+- Review the provenance, size, and licensing of external assets and engine binaries before adding them. Ask for explicit approval before major architecture, cost, licensing, privacy, or scope changes. If approval is absent or ambiguous, do not proceed.
+- Do not commit credentials, secrets, private data, or `.env` files.
 
 ## Testing and honest reporting
 
