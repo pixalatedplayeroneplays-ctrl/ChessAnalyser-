@@ -1,6 +1,6 @@
 # ChessAnalyser
 
-A zero-budget, browser-based chess game analysis workspace. The initial starter establishes a typed React/Vite application, a legal-move board powered by `chess.js`, and an architecture ready for local Stockfish WebAssembly integration. No server, paid API, or cloud account is required.
+A zero-budget, browser-based chess game analysis workspace. The initial starter establishes a typed React/Vite application, a legal-move board powered by `chess.js`, and an architecture ready for local Stockfish analysis.
 
 ## Requirements
 
@@ -45,8 +45,16 @@ PGN importing, engine analysis, move labels, graph, reports, and persistence are
 
 ## Chess-engine boundary
 
-The planned engine is Stockfish distributed as an open-source WebAssembly build and run locally in a Web Worker. The worker must speak UCI and report evaluations from the engine; language models are development collaborators only and must never be treated as chess-position evaluators. See [Architecture](docs/ARCHITECTURE.md) before adding the engine.
+The planned engine is Stockfish distributed as an open-source WebAssembly build and run locally in a Web Worker. The worker must speak UCI and report evaluations from the engine; language models are not a source of chess analysis. See [the architecture](docs/ARCHITECTURE.md) for the planned engine boundary.
 
 ## Contributing and AI-assisted work
 
-Read `team/TEAM_PROTOCOL.md`, `docs/CODING_STANDARDS.md`, and update the applicable task/report documents when handing work between collaborators. Manual handovers are intentional; no paid API or multi-agent orchestration is included.
+Read `team/TEAM_PROTOCOL.md`, `docs/CODING_STANDARDS.md`, and update the applicable task/report documents when handing work between collaborators. Manual handovers are intentional; no paid API or automated AI-agent orchestration is planned.
+
+## Team Documentation
+
+- [Team protocol](team/TEAM_PROTOCOL.md) — source of truth for roles, workflow, approvals, and development rules.
+- [Claude — Lead Developer](team/CLAUDE.md)
+- [GitHub Copilot — Repository Implementation Assistant](team/COPILOT.md)
+- [Gemini — Independent QA Engineer](team/GEMINI.md)
+- [DeepSeek — Specialist Engineer](team/DEEPSEEK.md)
